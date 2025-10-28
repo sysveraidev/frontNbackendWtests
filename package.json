@@ -1,0 +1,19 @@
+{
+  "name": "frontnbackendwtests",
+  "version": "1.0.0",
+  "description": "Full-stack demo with React frontend, Node backend, and Playwright tests",
+  "scripts": {
+    "start:backend": "npm --prefix backend run start",
+    "start:frontend": "npm --prefix frontend run dev -- --host",
+    "dev": "concurrently \"npm run start:backend\" \"npm run start:frontend\"",
+    "test:e2e": "playwright test",
+    "test:e2e:headed": "playwright test --headed"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "concurrently": "^9.2.1"
+  }
+}

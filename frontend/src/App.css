@@ -1,0 +1,77 @@
+.app {
+  max-width: 540px;
+  margin: 3rem auto;
+  padding: 2.5rem;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 12px 35px rgba(15, 23, 42, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+header p {
+  margin: 0.25rem 0 0;
+}
+
+.time,
+.location {
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.form label {
+  font-weight: 600;
+  text-align: left;
+}
+
+.form input {
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5f5;
+  font-size: 1rem;
+}
+
+.form button {
+  margin-top: 0.75rem;
+  padding: 0.75rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 160ms ease;
+}
+
+.form button:hover {
+  background: #1d4ed8;
+}
+
+.greeting {
+  color: #14532d;
+  font-weight: 600;
+}
+
+.error {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .app {
+    margin: 1.75rem;
+    padding: 1.75rem;
+  }
+}
