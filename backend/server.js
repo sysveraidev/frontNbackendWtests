@@ -1,7 +1,11 @@
 const http = require('http')
+const fs = require('fs')
+const path = require('path')
 
 const PORT = Number(process.env.PORT) || 5000
 const HOST = process.env.HOST || '127.0.0.1'
+const swaggerPath = path.join(__dirname, 'swagger.json')
+const swaggerDocument = JSON.parse(fs.readFileSync(swaggerPath, 'utf8'))
 
 const sendJson = (res, statusCode, payload) => {
   const body = JSON.stringify(payload)
@@ -14,6 +18,13 @@ const sendJson = (res, statusCode, payload) => {
   res.end(body)
 }
 
+const sendHtml = (res, statusCode, html) => {
+  res.writeHead(statusCode, {
+    'Content-Type': 'text/html; charset=utf-8',
+  })
+  res.end(html)
+}
+
 const server = http.createServer((req, res) => {
   if (req.method === 'OPTIONS') {
     res.writeHead(204, {
@@ -22,6 +33,39 @@ const server = http.createServer((req, res) => {
       'Access-Control-Allow-Headers': 'Content-Type',
     })
     res.end()
+    return
+  }
+
+  if (req.method === 'GET' && req.url === '/swagger.json') {
+    sendJson(res, 200, swaggerDocument)
+    return
+  }
+
+  if (req.method === 'GET' && req.url === '/api-docs') {
+    sendHtml(
+      res,
+      200,
+      `<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Greeting Service API Docs</title>
+    <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css" />
+  </head>
+  <body>
+    <div id="swagger-ui"></div>
+    <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+    <script>
+      window.onload = () => {
+        SwaggerUIBundle({
+          url: '/swagger.json',
+          dom_id: '#swagger-ui'
+        })
+      }
+    </script>
+  </body>
+</html>`
+    )
     return
   }
 

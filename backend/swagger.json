@@ -1,0 +1,119 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Greeting Service API",
+    "description": "Simple API that returns a greeting based on the provided name and age.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5000",
+      "description": "Local development server"
+    }
+  ],
+  "paths": {
+    "/api/greet": {
+      "post": {
+        "summary": "Generate a greeting",
+        "description": "Returns a greeting message for the provided user. Adds a playful remark when the age is over 25.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "Name of the person to greet"
+                  },
+                  "age": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Age of the person to greet"
+                  }
+                },
+                "required": [
+                  "name",
+                  "age"
+                ]
+              },
+              "examples": {
+                "Sample": {
+                  "value": {
+                    "name": "Ada",
+                    "age": 26
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Greeting created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "description": "Greeting message"
+                    }
+                  },
+                  "required": [
+                    "message"
+                  ]
+                },
+                "examples": {
+                  "Older user": {
+                    "value": {
+                      "message": "Hello Ada you are old!"
+                    }
+                  },
+                  "Younger user": {
+                    "value": {
+                      "message": "Hello Ben"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input supplied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                },
+                "examples": {
+                  "Missing name": {
+                    "value": {
+                      "error": "Name is required."
+                    }
+                  },
+                  "Bad age": {
+                    "value": {
+                      "error": "Age must be a valid non-negative number."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {}
+}
